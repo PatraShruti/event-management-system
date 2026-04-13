@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fffbeb, #fef2f2);
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+            color: #1c1917;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.1);
+            border-top: 6px solid #ec4899;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: #1c1917;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e7e5e4;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background: #fafaf9;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #f97316;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        .row > div {
+            flex: 1;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ec4899, #f97316);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 15px rgba(249, 115, 22, 0.25);
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(249, 115, 22, 0.35);
+        }
+        .back-btn {
+            background: white;
+            color: #78716c;
+            border: 2px solid #e7e5e4;
+            box-shadow: none;
+        }
+        .back-btn:hover {
+            background: #f5f5f4;
+            color: #1c1917;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Create Event</h1>
+
+        <div class="input-group">
+            <input id="name" placeholder="Event Name">
+        </div>
+        <div class="row">
+            <div class="input-group">
+                <input id="date" type="date">
+            </div>
+            <div class="input-group">
+                <input id="time" type="time">
+            </div>
+        </div>
+        <div class="input-group">
+            <input id="venue" placeholder="Venue Location">
+        </div>
+        <div class="input-group">
+            <textarea id="desc" placeholder="Describe the event details..."></textarea>
+        </div>
+
+        <button onclick="addEvent()">Add Event</button>
+        <button class="back-btn" onclick="window.location.href='/'">Back to Home</button>
+    </div>
+
+    <script>
+        async function addEvent() {
+            let name = document.getElementById("name").value;
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+            let venue = document.getElementById("venue").value;
+            let description = document.getElementById("desc").value;
+
+            if (!name || !date || !time || !venue || !description) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            let res = await fetch('/events', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    name: name,
+                    date: date,
+                    time: time,
+                    venue: venue,
+                    description: description
+                })
+            });
+
+            let data = await res.json();
+
+            if (res.ok) {
+                alert("Event created successfully!");
+                document.getElementById("name").value = "";
+                document.getElementById("date").value = "";
+                document.getElementById("time").value = "";
+                document.getElementById("venue").value = "";
+                document.getElementById("desc").value = "";
+            } else {
+                alert(data.error || "Failed to create event.");
+            }
+        }
+    </script>
+</body>
+</html>

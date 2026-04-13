@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fffbeb, #fef2f2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #1c1917;
+        }
+        .hero {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(249, 115, 22, 0.15);
+            border-top: 6px solid #f97316;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #ec4899, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        p.subtitle {
+            color: #57534e;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        button {
+            padding: 16px 24px;
+            border: none;
+            background: linear-gradient(135deg, #ec4899, #f97316);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        button:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(249, 115, 22, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #ec4899;
+            border: 2px solid #ec4899;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #fdf2f8;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Event Hub</h1>
+        <p class="subtitle">Where great things happen.</p>
+        
+        <div class="btn-group">
+            <button onclick="location.href='/create'">
+                Create New Event
+            </button>
+            <button class="btn-outline" onclick="location.href='/booking'">
+                Manage & Book
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
