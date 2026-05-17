@@ -3,128 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Event</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <title>Create Event - EventMaster Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #fffbeb, #fef2f2);
-            min-height: 100vh;
-            padding: 40px 20px;
             margin: 0;
-            color: #1c1917;
+            color: #f8fafc;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.2), transparent 25%),
+                radial-gradient(circle at 10% 80%, rgba(45, 212, 191, 0.2), transparent 25%);
+            background-attachment: fixed;
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
         }
+        .navbar-brand { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #fff; }
+        .nav-links { display: flex; gap: 24px; font-weight: 500; font-size: 0.95rem; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; transition: 0.2s; }
+        .nav-links a:hover { color: #fff; }
+        
+        .main-content { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+        
         .container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
             max-width: 500px;
             width: 100%;
-            background: white;
-            padding: 40px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.1);
-            border-top: 6px solid #ec4899;
+            padding: 32px;
+            border-radius: 20px;
         }
-        h1 {
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 30px;
-            color: #1c1917;
-            font-size: 2rem;
-            font-weight: 800;
-        }
-        .input-group {
-            margin-bottom: 15px;
-        }
+        
+        h1 { margin: 0 0 24px 0; font-size: 1.8rem; color: #fff; font-weight: 600; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 0.875rem; font-weight: 500; color: #cbd5e1; margin-bottom: 6px; }
+        
         input, textarea {
             width: 100%;
-            padding: 14px;
-            border: 2px solid #e7e5e4;
-            border-radius: 12px;
-            font-size: 15px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 0.95rem;
             font-family: inherit;
             box-sizing: border-box;
-            transition: all 0.3s ease;
-            background: #fafaf9;
-        }
-        input:focus, textarea:focus {
             outline: none;
-            border-color: #f97316;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+            transition: 0.3s;
         }
-        textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-        .row {
-            display: flex;
-            gap: 15px;
-        }
-        .row > div {
-            flex: 1;
-        }
-        button {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #ec4899, #f97316);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 700;
+        input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.4); }
+        input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.7; }
+        input:focus, textarea:focus { border-color: #6366f1; background: rgba(0, 0, 0, 0.4); }
+        textarea { resize: vertical; min-height: 100px; }
+        
+        .row { display: flex; gap: 16px; }
+        .row > .form-group { flex: 1; }
+        .actions { margin-top: 24px; display: flex; gap: 12px; }
+        
+        .btn {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 15px;
-            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 15px rgba(249, 115, 22, 0.25);
+            border: none;
+            flex: 1;
+            transition: 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
         }
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 20px rgba(249, 115, 22, 0.35);
-        }
-        .back-btn {
-            background: white;
-            color: #78716c;
-            border: 2px solid #e7e5e4;
-            box-shadow: none;
-        }
-        .back-btn:hover {
-            background: #f5f5f4;
-            color: #1c1917;
-            transform: none;
-            box-shadow: none;
-        }
+        .btn-submit { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+        .btn-cancel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+        .btn-cancel:hover { background: rgba(255,255,255,0.1); }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Create Event</h1>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i data-lucide="layers" style="color: #2dd4bf;"></i> EventMaster Pro
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/booking">Overview</a>
+        </div>
+    </nav>
 
-        <div class="input-group">
-            <input id="name" placeholder="Event Name">
-        </div>
-        <div class="row">
-            <div class="input-group">
-                <input id="date" type="date">
+    <div class="main-content">
+        <div class="container">
+            <h1>Create New Event</h1>
+            
+            <div class="form-group">
+                <label for="name">Event Name</label>
+                <input id="name" type="text" placeholder="e.g., Tech Summit 2026">
             </div>
-            <div class="input-group">
-                <input id="time" type="time">
+            
+            <div class="row">
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input id="date" type="date">
+                </div>
+                <div class="form-group">
+                    <label for="time">Time</label>
+                    <input id="time" type="time">
+                </div>
             </div>
-        </div>
-        <div class="input-group">
-            <input id="venue" placeholder="Venue Location">
-        </div>
-        <div class="input-group">
-            <textarea id="desc" placeholder="Describe the event details..."></textarea>
-        </div>
 
-        <button onclick="addEvent()">Add Event</button>
-        <button class="back-btn" onclick="window.location.href='/'">Back to Home</button>
+            <div class="form-group">
+                <label for="venue">Venue</label>
+                <input id="venue" type="text" placeholder="Location">
+            </div>
+
+            <div class="form-group">
+                <label for="desc">Description</label>
+                <textarea id="desc" placeholder="Details about the event..."></textarea>
+            </div>
+
+            <div class="actions">
+                <a href="/" class="btn btn-cancel"><i data-lucide="home" size="18"></i> Home</a>
+                <button class="btn btn-submit" onclick="addEvent()"><i data-lucide="check" size="18"></i> Save Event</button>
+            </div>
+        </div>
     </div>
 
     <script>
+        lucide.createIcons();
+
         async function addEvent() {
             let name = document.getElementById("name").value;
             let date = document.getElementById("date").value;
@@ -140,25 +165,19 @@
             let res = await fetch('/events', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({
-                    name: name,
-                    date: date,
-                    time: time,
-                    venue: venue,
-                    description: description
-                })
+                body: JSON.stringify({ name, date, time, venue, description })
             });
 
-            let data = await res.json();
-
             if (res.ok) {
-                alert("Event created successfully!");
+                alert("Event created successfully! You can now create another.");
+                // Reset form fields
                 document.getElementById("name").value = "";
                 document.getElementById("date").value = "";
                 document.getElementById("time").value = "";
                 document.getElementById("venue").value = "";
                 document.getElementById("desc").value = "";
             } else {
+                let data = await res.json();
                 alert(data.error || "Failed to create event.");
             }
         }

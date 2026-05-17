@@ -70,7 +70,6 @@ def create_missing_events_from_tickets():
 
     for row in missing_events:
         event_name = row["event"]
-
         c.execute("""
             INSERT INTO events (name, date, time, venue, description, total_tickets)
             VALUES (?, ?, ?, ?, ?, ?)
@@ -90,8 +89,6 @@ def create_missing_events_from_tickets():
 def repair_old_ticket_links():
     conn = get_db_connection()
     c = conn.cursor()
-
-    # Match tickets to event_id using event name
     c.execute("""
         UPDATE tickets
         SET event_id = (
@@ -102,7 +99,6 @@ def repair_old_ticket_links():
         )
         WHERE event_id IS NULL
     """)
-
     conn.commit()
     conn.close()
 
@@ -124,6 +120,10 @@ def create_page():
 def booking_page():
     return send_from_directory(".", "booking.html")
 
+@app.route("/dashboard")
+def stats_dashboard():
+    return send_from_directory(".", "dashboard.html")
+
 # ===== EVENTS =====
 @app.route("/events", methods=["GET"])
 def get_events():
@@ -139,7 +139,6 @@ def get_events():
         FROM events e
         LEFT JOIN tickets t ON e.id = t.event_id
         GROUP BY e.id
-        HAVING booked < e.total_tickets
         ORDER BY e.id DESC
     """)
     rows = c.fetchall()
@@ -185,9 +184,6 @@ def create_event():
     conn.commit()
     conn.close()
 
-    create_missing_events_from_tickets()
-    repair_old_ticket_links()
-
     return jsonify({"message": "Event created successfully"})
 
 @app.route("/events/<int:id>", methods=["DELETE"])
@@ -225,17 +221,11 @@ def update_event(id):
     conn.commit()
     conn.close()
 
-    create_missing_events_from_tickets()
-    repair_old_ticket_links()
-
     return jsonify({"message": "Event updated successfully"})
 
 # ===== TICKETS =====
 @app.route("/tickets", methods=["GET"])
 def get_tickets():
-    create_missing_events_from_tickets()
-    repair_old_ticket_links()
-
     conn = get_db_connection()
     c = conn.cursor()
     c.execute("SELECT * FROM tickets ORDER BY id DESC")
@@ -265,7 +255,6 @@ def book_ticket():
     conn = get_db_connection()
     c = conn.cursor()
 
-    # Get event info
     c.execute("SELECT total_tickets, name FROM events WHERE id = ?", (event_id,))
     event_row = c.fetchone()
 
@@ -275,7 +264,6 @@ def book_ticket():
 
     total_tickets = event_row["total_tickets"]
 
-    # Count booked tickets
     c.execute("SELECT COALESCE(SUM(num), 0) AS booked FROM tickets WHERE event_id = ?", (event_id,))
     booked_row = c.fetchone()
     booked = booked_row["booked"]
@@ -299,6 +287,5 @@ def book_ticket():
 
     return jsonify({"message": "Ticket booked successfully"})
 
-# ===== RUN =====
 if __name__ == "__main__":
     app.run(debug=True)

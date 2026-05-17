@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - EventMaster Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; color: #f8fafc; background-color: #0f172a; background-image: radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.2), transparent 30%), radial-gradient(circle at 100% 100%, rgba(45, 212, 191, 0.15), transparent 30%); background-attachment: fixed; min-height: 100vh; }
+        
+        .navbar { background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .navbar-brand { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #fff; }
+        .nav-links { display: flex; gap: 24px; font-weight: 500; font-size: 0.95rem; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .page-header { margin-bottom: 30px; }
+        .page-title { margin: 0; font-size: 2rem; font-weight: 700; color: #fff;}
+
+        .card, .stat-box { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); padding: 30px; margin-bottom: 24px;}
+        .section-title { font-size: 1.3rem; font-weight: 600; margin: 0 0 24px 0; display: flex; align-items: center; gap: 10px; color: #fff; }
+
+        .stats-grid { display: flex; gap: 24px; margin-bottom: 24px; }
+        .stat-box { flex: 1; margin-bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+        .stat-title { font-size: 0.9rem; color: #cbd5e1; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;}
+        .stat-value { font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 16px; }
+        .progress-bar-container { width: 100%; background: rgba(255, 255, 255, 0.05); height: 8px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05);}
+        .progress-fill-main { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); width: 100%; box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);}
+        .progress-fill-main.green { background: linear-gradient(90deg, #2dd4bf, #0d9488); box-shadow: 0 0 10px rgba(45, 212, 191, 0.5);}
+        .graph-container { display: flex; flex-direction: column; gap: 24px; }
+        .graph-row { display: flex; flex-direction: column; gap: 10px; }
+        .graph-labels { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 500; }
+        .graph-labels .name { color: #fff; font-weight: 600;}
+        .graph-labels .stats { color: #94a3b8; }
+        .bar-bg { width: 100%; height: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05);}
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); transition: width 0.5s ease-out; box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);}
+        .bar-fill.warning { background: linear-gradient(90deg, #f59e0b, #d97706); box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);}
+        .bar-fill.full { background: linear-gradient(90deg, #ef4444, #dc2626); box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);}
+
+        .empty-state { text-align: center; color: #94a3b8; font-size: 1rem; padding: 20px;}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i data-lucide="layers" style="color: #2dd4bf;"></i> EventMaster Pro
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/booking">Manage & Book</a>
+            <a href="/dashboard" class="active">Stats Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Performance Analytics</h1>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-title"><i data-lucide="ticket" size="16" style="margin-right: 6px;"></i> Total Tickets Sold</div>
+                <div class="stat-value" id="stat-sales">0</div>
+                <div class="progress-bar-container"><div class="progress-fill-main"></div></div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-title"><i data-lucide="calendar" size="16" style="margin-right: 6px;"></i> Active Events</div>
+                <div class="stat-value" id="stat-events">0</div>
+                <div class="progress-bar-container"><div class="progress-fill-main green"></div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title"><i data-lucide="bar-chart-2" size="24" style="color:#6366f1;"></i> Per-Event Breakdown</h2>
+            <div class="graph-container" id="graphs-container">
+                <div class="empty-state">Loading metrics...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        async function loadGraphs() {
+            let res = await fetch('/events');
+            let allEvents = await res.json();
+            let graphsDiv = document.getElementById('graphs-container');
+            
+            let totalTicketsSold = 0;
+            document.getElementById('stat-events').innerText = allEvents.length;
+            graphsDiv.innerHTML = "";
+
+            if (allEvents.length === 0) {
+                graphsDiv.innerHTML = "<div class='empty-state'>No data to display.</div>";
+                return;
+            }
+
+            allEvents.forEach(e => {
+                let sold = e.total_tickets - e.remaining;
+                let percent = (sold / e.total_tickets) * 100;
+                totalTicketsSold += sold;
+
+                let barClass = "bar-fill";
+                if (percent >= 100) barClass += " full";
+                else if (percent >= 80) barClass += " warning";
+
+                graphsDiv.innerHTML += `
+                    <div class="graph-row">
+                        <div class="graph-labels">
+                            <span class="name">${e.name}</span>
+                            <span class="stats">${sold} / ${e.total_tickets} Sold (${Math.round(percent)}%)</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="${barClass}" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('stat-sales').innerText = totalTicketsSold;
+        }
+
+        loadGraphs();
+    </script>
+</body>
+</html>
